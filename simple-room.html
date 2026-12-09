@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Him landing: Simple, colour room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--soft:#6f6f6f;--line:#ddd;--gold:#a47c2c;--btn:#111;--btnfg:#fff;--inp:#fff;--font:'Jost',sans-serif;--head:'Jost',sans-serif;--hw:400;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--head);font-weight:var(--hw)}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px 90px;position:relative}
+.logo{height:clamp(110px,24vh,200px);width:auto}
+h1{margin:14px 0 0;font-size:clamp(28px,4.2vw,46px);line-height:1.15}
+.sub{margin:10px 0 0;font-weight:300;font-size:clamp(14px,1.6vw,18px);color:var(--soft)}
+.form{margin-top:26px;width:100%;max-width:440px;display:flex;flex-direction:column}
+.form input{height:50px;padding:0 16px;border:1px solid var(--ink);border-bottom:0;border-radius:0;font:inherit;font-size:15px;font-weight:300;background:var(--inp);color:var(--ink)}
+.form input::placeholder{color:var(--soft)}
+.form button{height:50px;border:0;border-radius:0;background:var(--btn);color:var(--btnfg);font:inherit;font-size:15px;font-weight:500;letter-spacing:.04em;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);text-decoration:none;white-space:nowrap}
+.cue i{width:1px;height:34px;background:var(--gold);display:block;animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:0 0}50%{transform:scaleY(1);transform-origin:0 0}51%{transform:scaleY(1);transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
+.colours{height:330vh;position:relative;transition:background .6s ease}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);transition:color .6s}
+.stage{position:relative;width:min(84vw,460px);height:min(56vh,500px)}
+.stage img{position:absolute;inset:0;margin:auto;height:100%;width:100%;object-fit:contain;opacity:0;transform:translateY(24px) scale(.95);transition:opacity .55s ease,transform .55s ease}
+.stage img.on{opacity:1;transform:none}
+.cname{font-family:var(--head);font-size:clamp(26px,4vw,40px);font-weight:var(--hw);height:1.2em;position:relative;width:100%;transition:color .6s}
+.cname span{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.cname span.on{opacity:1}
+.dots{display:flex;gap:10px}
+.dots i{width:28px;height:3px;background:var(--line);transition:background .4s}
+.dots i.on{background:var(--gold)}
+.features{max-width:1000px;margin:0 auto;padding:60px 24px 80px}
+.features h2{margin:0 0 28px;text-align:center;font-size:clamp(24px,3vw,34px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.cell{padding:26px 20px;border-right:1px solid var(--line);background:var(--card)}
+.cell:last-child{border-right:0}
+.cell b{display:block;font-family:var(--head);font-weight:var(--hw);font-size:20px;color:var(--gold)}
+.cell span{display:block;margin-top:8px;font-size:14px;line-height:1.5;font-weight:300;color:var(--soft)}
+.her{text-align:center;padding:70px 24px 40px;border-top:1px solid var(--line);max-width:1000px;margin:0 auto}
+.her img{height:110px;width:auto}
+.her p{margin:8px 0 0;font-weight:300;color:var(--soft)}
+.her a{display:inline-block;margin-top:16px;text-decoration:none;font-size:15px;padding-bottom:3px;border-bottom:1px solid var(--gold)}
+.foot{text-align:center;font-size:12px;font-weight:300;color:var(--soft);padding:10px 0 40px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.cell.rv:nth-child(2){transition-delay:.08s}.cell.rv:nth-child(3){transition-delay:.16s}.cell.rv:nth-child(4){transition-delay:.24s}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell{border-bottom:1px solid var(--line)}
+  .cell:nth-child(2n){border-right:0}
+  .cell:nth-child(n+3){border-bottom:0}
+  .cell:nth-child(3){border-right:1px solid var(--line)}
+}
+@media (min-width:761px){
+  .form{flex-direction:row;max-width:520px}
+  .form input{flex:1;border-bottom:1px solid var(--ink);border-right:0}
+  .form button{padding:0 28px}
+}
+:root{--bg:#f0e6e2;--ink:#161210;--soft:#6e6059;--line:#d9c9c1;--gold:#8f6524;--btn:#161210;--btnfg:#f0e6e2;--inp:#fff;--card:#f0e6e2}
+.colours{background:#47433f}.colours .eyebrow,.colours .cname{color:#f2ede8}.colours .eyebrow{color:#e0c487}.colours .dots i{background:rgba(255,255,255,.25)}.colours .dots i.on{background:#e0c487}.stage{filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<section class="hero" id="top">
+  <img class="logo" src="img/logo-him.png" alt="Him">
+  <h1>Made to stand out.</h1>
+  <p class="sub">Join the list for first access to the drop.</p>
+  <form class="form" onsubmit="return false">
+    <label class="vh" for="em">Email</label>
+    <input id="em" type="email" placeholder="Your email">
+    <button type="button">Get early access</button>
+  </form>
+  <a class="cue" href="#colours" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+</section>
+<section class="colours" id="colours">
+  <div class="stick">
+    
+    <div class="eyebrow">Drop 01 · The hoodie</div>
+    <div class="stage" id="stage">
+      <img src="img/cut-hoodie-black.png" alt="Him hoodie in Onyx black" class="on">
+      <img src="img/cut-hoodie-forest.png" alt="Him hoodie in Ami forest green">
+      <img src="img/cut-hoodie-espresso.png" alt="Him hoodie in Fog espresso">
+    </div>
+    <div class="cname" id="cname"><span class="on">Onyx</span><span>Ami</span><span>Fog</span></div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+<section class="features">
+  <h2 class="rv">Built different.</h2>
+  <div class="grid">
+    <div class="cell rv"><b>100% cotton</b><span>Soft, breathable, and made to wear daily.</span></div>
+    <div class="cell rv"><b>360 GSM</b><span>Heavyweight fleece with real structure.</span></div>
+    <div class="cell rv"><b>Built to last</b><span>Reinforced seams that hold up wash after wash.</span></div>
+    <div class="cell rv"><b>Limited time only</b><span>One run. When it's gone, it's gone.</span></div>
+  </div>
+</section>
+<section class="her rv">
+  <img src="img/logo-her.png" alt="Her">
+  <p>Coming soon</p>
+  <a href="#top">Join the list</a>
+</section>
+<div class="foot">© Him</div>
+<script>
+const bar = document.getElementById('bar'), sec = document.getElementById('colours');
+const imgs = [...document.querySelectorAll('#stage img')], names = [...document.querySelectorAll('#cname span')], dots = [...document.querySelectorAll('#dots i')];
+let cur = -1;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+function tick(){
+  const h = document.documentElement, max = h.scrollHeight - innerHeight;
+  bar.style.transform = 'scaleX(' + (max > 0 ? clamp(scrollY / max) : 0) + ')';
+  const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+  const p = clamp(-r.top / span, 0, 0.999), i = Math.floor(p * imgs.length);
+  if (i !== cur) { cur = i; [imgs, names, dots].forEach(a => a.forEach((e, k) => e.classList.toggle('on', k === i))); if (window.onColour) onColour(i); }
+  if (window.onScroll) onScroll(p);
+}
+const ROOMS=['#47433f','#3c6650','#6a4033'];window.onColour=i=>{sec.style.background=ROOMS[i]};
+addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+</script>
+</body>
+</html>
