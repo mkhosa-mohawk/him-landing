@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Made to stand out. Discover the first Him hoodie in Onyx, Ami and Fog. Join the list for first access to the drop.">
+<title>Him | Quiet. Certain. Him.</title>
+
+<link rel="preload" href="img/logo-him.png" as="image">
+<link rel="preload" href="img/cut-hoodie-black.png" as="image">
+
+<style>
+:root {
+  color-scheme: light;
+
+  --white: #ffffff;
+  --paper: #f5f5f7;
+  --ink: #1d1d1f;
+  --secondary: #66666b;
+  --line: #dedee2;
+  --gold: #79591e;
+  --gold-accent: #c19a51;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --screen: 100vh;
+  --tap: max(44px, 2.75rem);
+  --gutter: max(
+    24px,
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --screen: 100svh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--white);
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+p,
+figure,
+dl,
+dt,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+dt {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button {
+  background: transparent;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #eee1c6;
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The light changes across the entire viewport. */
+
+.gallery-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f8f8f9;
+  opacity: 0;
+}
+
+.gallery-light span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.light-ami {
+  background: #f5f9f6;
+}
+
+.light-fog {
+  background: #fbf7f4;
+}
+
+.page-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: 1px;
+  pointer-events: none;
+  background: var(--gold-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Opening */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(32px, 1fr) auto minmax(96px, 1fr);
+  justify-items: center;
+  min-height: var(--screen);
+  padding: max(24px, var(--safe-top))
+           var(--gutter)
+           max(24px, var(--safe-bottom));
+  text-align: center;
+}
+
+.intro {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.wordmark {
+  width: clamp(9.5rem, min(16vw, 25vh), 13.5rem);
+  width: clamp(9.5rem, min(16vw, 25svh), 13.5rem);
+  height: auto;
+  margin-bottom: 24px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, min(9.6vw, 2rem + 3.125vw), 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.introduction {
+  margin-top: 16px;
+  color: var(--secondary);
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.signup {
+  width: 100%;
+  max-width: 32rem;
+  margin-top: 32px;
+}
+
+.signup-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.signup input,
+.signup button {
+  min-height: 56px;
+  border-radius: 14px;
+  letter-spacing: -0.01em;
+}
+
+.signup input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid #e5e5e8;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  caret-color: var(--gold);
+  scroll-margin-top: calc(var(--screen) * 0.4);
+}
+
+.signup input::placeholder {
+  color: var(--secondary);
+  opacity: 1;
+}
+
+.signup input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.signup button {
+  padding: 16px 24px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    opacity 0.32s var(--ease),
+    transform 0.32s var(--ease);
+}
+
+.signup button:active {
+  transform: scale(0.975);
+}
+
+.signup-message {
+  display: block;
+  min-height: 1.375rem;
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.scroll-cue {
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 8px 16px;
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.cue-line {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: var(--gold-accent);
+  transform-origin: center top;
+  transition: transform 0.36s var(--ease);
+}
+
+/* The gallery */
+
+.gallery {
+  position: relative;
+  height: 330vh;
+  height: 330svh;
+}
+
+.gallery:focus {
+  outline: none;
+}
+
+.gallery-stage {
+  --top-space: max(48px, var(--safe-top));
+  --bottom-space: max(16px, var(--safe-bottom));
+  --caption-gap: 48px;
+  --reserved: calc(
+    var(--top-space) + var(--bottom-space) +
+    var(--caption-gap) + var(--tap) * 2
+  );
+
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--screen);
+  padding: var(--top-space) var(--gutter) var(--bottom-space);
+  overflow: hidden;
+  text-align: center;
+}
+
+.garment {
+  --size: max(
+    1px,
+    min(
+      100vw,
+      calc(var(--screen) * 0.75),
+      calc(var(--screen) - var(--reserved)),
+      62rem
+    )
+  );
+
+  position: relative;
+  flex: none;
+  width: calc(var(--size) * 525 / 642);
+  height: var(--size);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Several shallow ellipses place the fleece above the floor.
+   The softer outer shadow follows the width of the sleeves. */
+
+.floor-shadow {
+  position: absolute;
+  z-index: 0;
+  top: 96%;
+  left: -12%;
+  width: 124%;
+  height: 12%;
+  background:
+    radial-gradient(
+      ellipse 10% 21% at 18% 51%,
+      rgba(26, 21, 16, 0.105) 0%,
+      rgba(26, 21, 16, 0.048) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 10% 21% at 82% 51%,
+      rgba(26, 21, 16, 0.105) 0%,
+      rgba(26, 21, 16, 0.048) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 33% 28% at 50% 48%,
+      rgba(26, 21, 16, 0.105) 0%,
+      rgba(26, 21, 16, 0.065) 37%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 49% 48% at 50% 50%,
+      rgba(26, 21, 16, 0.09) 0%,
+      rgba(26, 21, 16, 0.045) 50%,
+      transparent 100%
+    );
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.garment-images {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  isolation: isolate;
+  transform-origin: 50% 30%;
+  will-change: transform;
+}
+
+.garment-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  -webkit-user-drag: none;
+  will-change: opacity;
+}
+
+.garment-images img:first-child {
+  opacity: 1;
+}
+
+/* Additive blending keeps the dark fabric dense through the swap. */
+
+@supports (mix-blend-mode: plus-lighter) {
+  .garment-images img {
+    mix-blend-mode: plus-lighter;
+  }
+}
+
+/* One centred caption and three generous touch targets. */
+
+.colour-picker {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--caption-gap);
+  padding-top: var(--tap);
+}
+
+.colour {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+}
+
+.colour:nth-child(1) {
+  --swatch: #1b1b1c;
+  --caption-left: 0px;
+}
+
+.colour:nth-child(2) {
+  --swatch: #203c2f;
+  --caption-left: calc(var(--tap) * -1);
+}
+
+.colour:nth-child(3) {
+  --swatch: #4b2820;
+  --caption-left: calc(var(--tap) * -2);
+}
+
+.colour-name {
+  position: absolute;
+  left: var(--caption-left);
+  bottom: 100%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--tap) * 3);
+  height: var(--tap);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.colour[aria-pressed="true"] .colour-name {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.colour-sample,
+.colour-ring {
+  grid-area: 1 / 1;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.colour-sample {
+  width: 16px;
+  height: 16px;
+  background: var(--swatch);
+  transition: transform 0.32s var(--ease);
+}
+
+.colour-ring {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--swatch);
+  opacity: 0;
+}
+
+.colour[aria-pressed="true"] .colour-ring {
+  opacity: 1;
+}
+
+.colour:active .colour-sample {
+  transform: scale(0.88);
+}
+
+/* Fabric and construction */
+
+.features {
+  padding: 96px var(--gutter);
+  background: var(--paper);
+  text-align: center;
+}
+
+.features-inner {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.features h2 {
+  font-size: clamp(2.125rem, 4.375vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 64px;
+}
+
+.fact {
+  position: relative;
+  padding-inline: 20px;
+}
+
+.fact + .fact::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.fact dt {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.fact dd {
+  max-width: 14rem;
+  margin: 8px auto 0;
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  text-wrap: balance;
+}
+
+/* Closing */
+
+.her {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px var(--gutter);
+  text-align: center;
+}
+
+.her h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.014em;
+}
+
+.her img {
+  width: clamp(7rem, 11vw, 9rem);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.join-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  margin-top: 12px;
+  padding-inline: 12px;
+  color: var(--gold);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  border-radius: 8px;
+  transition: opacity 0.32s var(--ease);
+}
+
+.footer {
+  padding: 0 var(--gutter) max(32px, var(--safe-bottom));
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.signature {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.copyright {
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .signup button:hover {
+    opacity: 0.88;
+  }
+
+  .scroll-cue:hover .cue-line {
+    transform: scaleY(1.2);
+  }
+
+  .colour:hover .colour-sample {
+    transform: scale(1.12);
+  }
+
+  .join-link:hover {
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 62rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .fact:nth-child(3)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .wordmark {
+    width: clamp(8.5rem, 39vw, 10.5rem);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    letter-spacing: -0.025em;
+  }
+
+  .introduction {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+  }
+
+  .signup {
+    max-width: 22rem;
+  }
+
+  .signup-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .signup input,
+  .signup button {
+    min-height: 56px;
+  }
+
+  .gallery-stage {
+    --caption-gap: 32px;
+    --bottom-space: max(24px, var(--safe-bottom));
+  }
+
+  .features {
+    padding-block: 64px;
+  }
+
+  .facts {
+    margin-top: 48px;
+  }
+
+  .her {
+    padding-block: 96px;
+  }
+}
+
+@media (max-width: 32rem) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    max-width: 22rem;
+    margin-top: 32px;
+  }
+
+  .fact {
+    padding: 24px 0;
+  }
+
+  .fact:last-child {
+    padding-bottom: 0;
+  }
+
+  .fact + .fact::before,
+  .fact:nth-child(3)::before {
+    display: block;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 1px;
+  }
+
+  .fact dd {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 23rem) {
+  :root {
+    --gutter: max(
+      16px,
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .introduction {
+    max-width: 18rem;
+  }
+}
+
+@media (max-height: 48rem) {
+  .gallery-stage {
+    --caption-gap: 32px;
+  }
+}
+
+@media (max-height: 40rem) {
+  .wordmark {
+    width: 8rem;
+    margin-bottom: 16px;
+  }
+
+  .hero {
+    grid-template-rows: minmax(16px, 1fr) auto minmax(64px, 1fr);
+    padding-block: max(16px, var(--safe-top))
+                   max(16px, var(--safe-bottom));
+  }
+
+  .signup {
+    margin-top: 24px;
+  }
+
+  .scroll-cue {
+    gap: 8px;
+  }
+
+  .cue-line {
+    height: 20px;
+  }
+
+  .gallery-stage {
+    --top-space: max(24px, var(--safe-top));
+    --bottom-space: max(12px, var(--safe-bottom));
+    --caption-gap: 24px;
+  }
+}
+
+@media (max-height: 30rem) {
+  .gallery-stage {
+    --top-space: max(12px, var(--safe-top));
+    --bottom-space: max(8px, var(--safe-bottom));
+    --caption-gap: 16px;
+  }
+
+  .hero h1 {
+    font-size: 2.125rem;
+  }
+
+  .wordmark {
+    width: 6.5rem;
+  }
+
+  .introduction {
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .page-progress {
+    display: none;
+  }
+
+  .signup button,
+  .cue-line,
+  .colour-sample,
+  .garment-images,
+  .floor-shadow {
+    transform: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="gallery-light" id="gallery-light" aria-hidden="true">
+  <span class="light-ami"></span>
+  <span class="light-fog"></span>
+</div>
+
+<div class="page-progress" id="page-progress" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="top" aria-labelledby="headline">
+    <div class="intro">
+      <img
+        class="wordmark"
+        src="img/logo-him.png"
+        width="493"
+        height="394"
+        alt="Him"
+        fetchpriority="high"
+        draggable="false"
+      >
+
+      <h1 id="headline">Made to stand out.</h1>
+
+      <p class="introduction">
+        Join the list for first access to the drop.
+      </p>
+
+      <form class="signup" id="signup" novalidate>
+        <div class="signup-fields">
+          <label class="visually-hidden" for="email">
+            Email address
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Your email"
+            aria-describedby="signup-message"
+          >
+
+          <button type="submit">Get early access</button>
+        </div>
+
+        <p
+          class="signup-message"
+          id="signup-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </div>
+
+    <a
+      class="scroll-cue"
+      id="scroll-cue"
+      href="#colours"
+      aria-label="Scroll to see the hoodie"
+    >
+      <span>Scroll</span>
+      <span class="cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <section
+    class="gallery"
+    id="colours"
+    aria-labelledby="gallery-title"
+    tabindex="-1"
+  >
+    <h2 class="visually-hidden" id="gallery-title">
+      The hoodie, first drop
+    </h2>
+
+    <div class="gallery-stage" id="gallery-stage">
+      <figure class="garment">
+        <div
+          class="floor-shadow"
+          id="floor-shadow"
+          aria-hidden="true"
+        ></div>
+
+        <div class="garment-images" id="garment-images">
+          <img
+            src="img/cut-hoodie-black.png"
+            width="604"
+            height="766"
+            alt="Him hoodie in Onyx black"
+            loading="eager"
+            decoding="async"
+            draggable="false"
+          >
+
+          <img
+            src="img/cut-hoodie-forest.png"
+            width="525"
+            height="642"
+            alt="Him hoodie in Ami forest green"
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            draggable="false"
+          >
+
+          <img
+            src="img/cut-hoodie-espresso.png"
+            width="525"
+            height="642"
+            alt="Him hoodie in Fog espresso brown"
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            draggable="false"
+          >
+        </div>
+      </figure>
+
+      <div
+        class="colour-picker"
+        role="group"
+        aria-label="Choose a hoodie colour"
+      >
+        <button
+          class="colour"
+          type="button"
+          aria-label="Onyx, black"
+          aria-pressed="true"
+          aria-controls="garment-images"
+          title="Onyx"
+        >
+          <span class="colour-name">Onyx</span>
+          <span class="colour-sample" aria-hidden="true"></span>
+          <span class="colour-ring" aria-hidden="true"></span>
+        </button>
+
+        <button
+          class="colour"
+          type="button"
+          aria-label="Ami, forest green"
+          aria-pressed="false"
+          aria-controls="garment-images"
+          title="Ami"
+        >
+          <span class="colour-name">Ami</span>
+          <span class="colour-sample" aria-hidden="true"></span>
+          <span class="colour-ring" aria-hidden="true"></span>
+        </button>
+
+        <button
+          class="colour"
+          type="button"
+          aria-label="Fog, espresso brown"
+          aria-pressed="false"
+          aria-controls="garment-images"
+          title="Fog"
+        >
+          <span class="colour-name">Fog</span>
+          <span class="colour-sample" aria-hidden="true"></span>
+          <span class="colour-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p
+        class="visually-hidden"
+        id="current-colour"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="features-title">
+    <div class="features-inner">
+      <h2 id="features-title">Built different.</h2>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>100% cotton</dt>
+          <dd>Soft, breathable, and made to wear daily.</dd>
+        </div>
+
+        <div class="fact">
+          <dt>360 GSM</dt>
+          <dd>Heavyweight fleece with real structure.</dd>
+        </div>
+
+        <div class="fact">
+          <dt>Built to last</dt>
+          <dd>Reinforced seams that hold up wash after wash.</dd>
+        </div>
+
+        <div class="fact">
+          <dt>Limited time only</dt>
+          <dd>One run. When it's gone, it's gone.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="her" aria-labelledby="her-title">
+    <h2 id="her-title">
+      <img
+        src="img/logo-her.png"
+        width="432"
+        height="361"
+        alt="Her"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      >
+      <span>Coming soon</span>
+    </h2>
+
+    <a class="join-link" id="join-link" href="#email">
+      Join the list
+    </a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="signature">Quiet. Certain. Him.</p>
+    <p class="copyright">© Him</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const gallery = document.getElementById("colours");
+  const stage = document.getElementById("gallery-stage");
+  const images = document.getElementById("garment-images");
+  const photos = Array.from(images.querySelectorAll("img"));
+  const shadow = document.getElementById("floor-shadow");
+
+  const light = document.getElementById("gallery-light");
+  const amiLight = light.querySelector(".light-ami");
+  const fogLight = light.querySelector(".light-fog");
+
+  const choices = Array.from(document.querySelectorAll(".colour"));
+  const rings = choices.map(button =>
+    button.querySelector(".colour-ring")
+  );
+
+  const announcement = document.getElementById("current-colour");
+  const progressBar = document.getElementById("page-progress");
+
+  const signup = document.getElementById("signup");
+  const email = document.getElementById("email");
+  const message = document.getElementById("signup-message");
+  const scrollCue = document.getElementById("scroll-cue");
+  const joinLink = document.getElementById("join-link");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const additiveBlend = CSS.supports(
+    "mix-blend-mode",
+    "plus-lighter"
+  );
+
+  const clamp = (value, min = 0, max = 1) =>
+    Math.min(max, Math.max(min, value));
+
+  const smooth = value => {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  };
+
+  const count = photos.length;
+  const transitionWidth = 0.34;
+  const jumpDuration = 360;
+
+  let galleryStart = 0;
+  let galleryTravel = 1;
+  let stageHeight = 1;
+  let pageTravel = 1;
+
+  let current = -1;
+  let previousMix = -1;
+  let previousLight = -1;
+
+  let needsMeasure = true;
+  let frame = 0;
+  let jump = null;
+
+  /* Geometry is measured separately from scroll rendering. */
+
+  function measure() {
+    const bounds = gallery.getBoundingClientRect();
+
+    stageHeight = stage.getBoundingClientRect().height;
+    galleryStart = bounds.top + window.scrollY;
+
+    galleryTravel = Math.max(
+      1,
+      bounds.height - stageHeight
+    );
+
+    pageTravel = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+
+    needsMeasure = false;
+  }
+
+  function requestRender() {
+    if (!frame) {
+      frame = requestAnimationFrame(render);
+    }
+  }
+
+  function invalidate() {
+    needsMeasure = true;
+    requestRender();
+  }
+
+  /* The curve matches the CSS motion timing. */
+
+  function cubic(t, first, second) {
+    const u = 1 - t;
+
+    return (
+      3 * u * u * t * first +
+      3 * u * t * t * second +
+      t * t * t
+    );
+  }
+
+  function ease(value) {
+    if (value <= 0 || value >= 1) return value;
+
+    let low = 0;
+    let high = 1;
+
+    for (let i = 0; i < 14; i++) {
+      const middle = (low + high) / 2;
+
+      if (cubic(middle, 0.32, 0) < value) {
+        low = middle;
+      } else {
+        high = middle;
+      }
+    }
+
+    return cubic((low + high) / 2, 0.72, 1);
+  }
+
+  function travelTo(destination) {
+    if (needsMeasure) measure();
+
+    const from = window.scrollY;
+    const to = clamp(destination, 0, pageTravel);
+
+    jump = null;
+
+    if (reducedMotion.matches || Math.abs(to - from) < 2) {
+      window.scrollTo(0, to);
+      requestRender();
+      return;
+    }
+
+    jump = {
+      from,
+      to,
+      started: performance.now()
+    };
+
+    requestRender();
+  }
+
+  function stopTravel() {
+    jump = null;
+  }
+
+  function updateTravel(now) {
+    if (!jump) return;
+
+    const time = clamp(
+      (now - jump.started) / jumpDuration
+    );
+
+    const position =
+      jump.from + (jump.to - jump.from) * ease(time);
+
+    window.scrollTo(0, position);
+
+    if (time >= 1) {
+      jump = null;
+    } else {
+      requestRender();
+    }
+  }
+
+  function selectColour(index) {
+    if (index === current) return;
+
+    const initial = current === -1;
+    current = index;
+
+    choices.forEach((button, i) => {
+      const selected = i === index;
+
+      button.setAttribute("aria-pressed", String(selected));
+      photos[i].setAttribute("aria-hidden", String(!selected));
+    });
+
+    if (!initial) {
+      announcement.textContent = photos[index].alt;
+    }
+
+    if (typeof window.onColour === "function") {
+      window.onColour(index);
+    }
+  }
+
+  /* Each colour owns one third of the sticky travel.
+     Only the short intervals around the boundaries cross-fade. */
+
+  function colourMix(position, boundary) {
+    return smooth(
+      (position - boundary) / transitionWidth + 0.5
+    );
+  }
+
+  function paintGarment(ami, fog) {
+    const mix = ami + fog;
+
+    if (mix === previousMix) return;
+    previousMix = mix;
+
+    const weights = [
+      1 - ami,
+      ami - fog,
+      fog
+    ];
+
+    for (let i = 0; i < count; i++) {
+      let opacity = weights[i];
+
+      /*
+       * Browsers without additive blending keep the outgoing
+       * garment opaque beneath the incoming photograph.
+       */
+
+      if (
+        !additiveBlend &&
+        i < count - 1 &&
+        weights[i] > 0 &&
+        weights[i + 1] > 0
+      ) {
+        opacity = 1;
+      }
+
+      photos[i].style.opacity = opacity.toFixed(4);
+      rings[i].style.opacity = weights[i].toFixed(4);
+    }
+
+    amiLight.style.opacity = ami.toFixed(4);
+    fogLight.style.opacity = fog.toFixed(4);
+
+    /*
+     * The garment draws back slightly at the midpoint.
+     * The shadow stays on the floor and becomes softer.
+     */
+
+    const lift = reducedMotion.matches
+      ? 0
+      : 4 * (ami * (1 - ami) + fog * (1 - fog));
+
+    const scale = 1 - 0.024 * lift;
+    const elevation = -0.85 * lift;
+
+    images.style.transform =
+      `translate3d(0, ${elevation.toFixed(3)}%, 0) ` +
+      `scale(${scale.toFixed(5)})`;
+
+    shadow.style.transform =
+      `scale(${(1 - lift * 0.09).toFixed(4)}, ` +
+      `${(1 + lift * 0.16).toFixed(4)})`;
+
+    shadow.style.opacity = (1 - lift * 0.32).toFixed(4);
+  }
+
+  function render(now) {
+    frame = 0;
+
+    if (needsMeasure) measure();
+
+    updateTravel(now);
+
+    const y = window.scrollY;
+    const local = y - galleryStart;
+    const progress = clamp(local / galleryTravel);
+    const position = progress * count;
+
+    const index = Math.min(
+      count - 1,
+      Math.floor(position)
+    );
+
+    const ami = colourMix(position, 1);
+    const fog = colourMix(position, 2);
+
+    /*
+     * A single wash extends beyond the sticky section.
+     * It returns to white as the garment leaves the viewport.
+     */
+
+    const distanceToEdge = Math.min(
+      local,
+      galleryTravel - local
+    );
+
+    const lightAmount = smooth(
+      1 + distanceToEdge / Math.max(1, stageHeight)
+    );
+
+    if (lightAmount !== previousLight) {
+      light.style.opacity = lightAmount.toFixed(4);
+      previousLight = lightAmount;
+    }
+
+    if (!reducedMotion.matches) {
+      progressBar.style.transform =
+        `scaleX(${clamp(y / pageTravel).toFixed(5)})`;
+    }
+
+    paintGarment(ami, fog);
+    selectColour(index);
+
+    if (typeof window.onScroll === "function") {
+      window.onScroll(progress);
+    }
+  }
+
+  /* A name and its swatch share the same button. */
+
+  choices.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      if (needsMeasure) measure();
+
+      const centreOfColour = (index + 0.5) / count;
+
+      travelTo(
+        galleryStart + galleryTravel * centreOfColour
+      );
+    });
+  });
+
+  scrollCue.addEventListener("click", event => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+
+    event.preventDefault();
+
+    if (needsMeasure) measure();
+
+    gallery.focus({ preventScroll: true });
+    travelTo(galleryStart);
+  });
+
+  joinLink.addEventListener("click", event => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+
+    event.preventDefault();
+
+    if (needsMeasure) measure();
+
+    const fieldTop =
+      email.getBoundingClientRect().top + window.scrollY;
+
+    const touchDevice = window.matchMedia(
+      "(pointer: coarse)"
+    ).matches;
+
+    const destination = Math.max(
+      0,
+      fieldTop - stageHeight * (touchDevice ? 0.32 : 0.68)
+    );
+
+    /*
+     * Focus stays within the original tap so a phone can
+     * present its keyboard immediately.
+     */
+
+    if (touchDevice) {
+      stopTravel();
+      window.scrollTo(0, destination);
+      email.focus({ preventScroll: true });
+      requestRender();
+    } else {
+      email.focus({ preventScroll: true });
+      travelTo(destination);
+    }
+  });
+
+  /* Local confirmation only. No address is sent or saved. */
+
+  signup.addEventListener("submit", event => {
+    event.preventDefault();
+    message.textContent = "You're on the list.";
+  });
+
+  email.addEventListener("input", () => {
+    message.textContent = "";
+  });
+
+  /* Manual scrolling always takes control immediately. */
+
+  window.addEventListener("wheel", stopTravel, {
+    passive: true
+  });
+
+  window.addEventListener("touchstart", stopTravel, {
+    passive: true
+  });
+
+  window.addEventListener("pointerdown", stopTravel, {
+    passive: true
+  });
+
+  window.addEventListener("keydown", event => {
+    const navigationKeys = [
+      "ArrowUp",
+      "ArrowDown",
+      "PageUp",
+      "PageDown",
+      "Home",
+      "End",
+      " "
+    ];
+
+    if (navigationKeys.includes(event.key)) {
+      stopTravel();
+    }
+  });
+
+  window.addEventListener("scroll", requestRender, {
+    passive: true
+  });
+
+  window.addEventListener("resize", invalidate, {
+    passive: true
+  });
+
+  window.addEventListener("pageshow", invalidate);
+  window.addEventListener("load", invalidate);
+
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(invalidate);
+
+    observer.observe(document.body);
+    observer.observe(document.getElementById("top"));
+    observer.observe(gallery);
+    observer.observe(stage);
+  }
+
+  function motionPreferenceChanged() {
+    previousMix = -1;
+
+    if (jump && reducedMotion.matches) {
+      const destination = jump.to;
+      jump = null;
+      window.scrollTo(0, destination);
+    }
+
+    requestRender();
+  }
+
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener(
+      "change",
+      motionPreferenceChanged
+    );
+  } else {
+    reducedMotion.addListener(motionPreferenceChanged);
+  }
+
+  requestRender();
+})();
+</script>
+
+</body>
+</html>

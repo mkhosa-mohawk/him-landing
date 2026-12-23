@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Him landing: Light, the slide, by Claude</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1d1d1f; --soft:#6e6e73; --line:#d2d2d7; --fill:#f5f5f7; --gold:#876618; --thread:#b8923a;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1); --pad:clamp(24px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sys);font-size:1.0625rem;line-height:1.47;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--thread);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+
+/* Hero: centred, like the page he liked */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top) + 32px) 24px 112px;position:relative}
+.logo{height:clamp(112px,22svh,184px);width:auto}
+h1{margin-top:16px;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.03em}
+.sub{margin-top:12px;font-size:clamp(1.0625rem,1.6vw,1.3125rem);color:var(--soft)}
+.form{margin-top:28px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px}
+.form input{min-width:0;height:52px;border:0;border-radius:14px;background:var(--fill);font:inherit;color:var(--ink);padding:0 18px}
+.form input::placeholder{color:var(--soft)}
+.form input:focus-visible{outline:3px solid var(--gold);outline-offset:0;border-radius:14px}
+.form button{height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:0 26px;white-space:nowrap;transition:transform .15s,opacity .15s}
+.form button:active{transform:scale(.97);opacity:.85}
+.form button:focus-visible{border-radius:999px}
+.said{min-height:24px;margin-top:12px;font-size:.9375rem;color:var(--gold)}
+.cue{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 20px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;min-width:44px;font-size:.8125rem;color:var(--soft);text-decoration:none}
+.cue i{width:1px;height:36px;background:var(--thread);display:block;transform-origin:0 0;animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:0 0}50%{transform:scaleY(1);transform-origin:0 0}51%{transform:scaleY(1);transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
+
+/* The hoodie: scroll down and the next one slides in */
+.colours{height:340vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 16px)}
+.rail{position:relative;width:100%;height:min(62svh,640px);flex:none}
+.item{position:absolute;left:50%;top:0;width:min(82vw,540px);height:100%;margin-left:calc(min(82vw,540px) / -2);will-change:transform,opacity}
+.item img{position:absolute;left:0;top:0;width:100%;height:92%;object-fit:contain;object-position:50% 100%}
+.item::after{content:"";position:absolute;left:14%;right:14%;bottom:1%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,0));filter:blur(4px)}
+.cname{position:relative;width:100%;height:1.1em;margin-top:8px;font-size:clamp(2.5rem,6vw,4.25rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-align:center}
+.cname span{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.cname span.on{opacity:1;transform:none}
+.shade{position:relative;width:100%;height:1.5em;color:var(--soft);text-align:center}
+.shade span{position:absolute;inset:0;opacity:0;transition:opacity .35s var(--ease)}
+.shade span.on{opacity:1}
+.marks{display:flex;margin-top:8px}
+.marks button{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.marks button::after{content:"";position:absolute;left:8px;right:8px;top:21px;height:2px;border-radius:2px;background:var(--line);transition:background-color .35s}
+.marks button.on::after{background:var(--thread)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.facts{padding-top:112px;padding-bottom:112px}
+.facts h2{font-size:clamp(1.75rem,3.4vw,2.75rem);line-height:1.1;text-align:center}
+.rows{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.row{border-top:1px solid var(--line);padding-top:16px}
+.row h3{font-size:1.375rem;line-height:1.27;letter-spacing:-.015em}
+.row p{margin-top:8px;font-size:.9375rem;line-height:1.4;color:var(--soft)}
+.her{border-top:1px solid var(--line);padding:80px 0 56px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.her img{height:104px;width:auto}
+.her p{margin-top:8px;color:var(--soft)}
+.her a{margin-top:12px;display:inline-flex;align-items:center;height:44px;text-decoration:underline;text-decoration-color:var(--thread);text-underline-offset:6px;text-decoration-thickness:1px}
+.foot{text-align:center;font-size:.8125rem;color:var(--soft);padding:0 0 calc(env(safe-area-inset-bottom) + 32px)}
+
+@media (min-width:761px){
+  .form{flex-direction:row}
+  .form input{flex:1}
+  .rows{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cue i{animation:none}
+  .cname span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<section class="hero" id="top">
+  <img class="logo" src="img/logo-him.png" alt="Him">
+  <h1>Made to stand out.</h1>
+  <p class="sub">Join the list for first access to the drop.</p>
+  <form class="form" id="form" novalidate>
+    <label class="vh" for="em">Email</label>
+    <input id="em" type="email" placeholder="Your email" autocomplete="email">
+    <button type="submit">Get Early Access</button>
+  </form>
+  <p class="said" id="said" aria-live="polite"></p>
+  <a class="cue" href="#colours" aria-label="Scroll down to the hoodie"><span>Scroll</span><i></i></a>
+</section>
+
+<section class="colours" id="colours" aria-label="The hoodie in three colours">
+  <div class="stick">
+    <div class="rail" id="rail">
+      <div class="item"><img src="img/cut-hoodie-black.png" alt="Him hoodie in Onyx, black"></div>
+      <div class="item"><img src="img/cut-hoodie-forest.png" alt="Him hoodie in Ami, forest green"></div>
+      <div class="item"><img src="img/cut-hoodie-espresso.png" alt="Him hoodie in Fog, espresso brown"></div>
+    </div>
+    <div class="cname" id="cname" aria-live="polite"><span class="on">Onyx</span><span>Ami</span><span>Fog</span></div>
+    <div class="shade" id="shade"><span class="on">Black</span><span>Forest green</span><span>Espresso brown</span></div>
+    <div class="marks" id="marks" role="group" aria-label="Hoodie colour">
+      <button type="button" class="on" aria-label="Onyx"></button><button type="button" aria-label="Ami"></button><button type="button" aria-label="Fog"></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap facts">
+  <h2>Built different.</h2>
+  <div class="rows">
+    <div class="row"><h3>100% cotton</h3><p>Soft, breathable, and made to wear daily.</p></div>
+    <div class="row"><h3>360 GSM</h3><p>Heavyweight fleece with real structure.</p></div>
+    <div class="row"><h3>Built to last</h3><p>Reinforced seams that hold up wash after wash.</p></div>
+    <div class="row"><h3>Limited time only</h3><p>One run. When it's gone, it's gone.</p></div>
+  </div>
+</section>
+<section class="wrap"><div class="her">
+  <img src="img/logo-her.png" alt="Her">
+  <p>Coming soon</p>
+  <a href="#top" id="join">Join the List</a>
+</div></section>
+<footer class="foot">© Him</footer>
+
+<script>
+// Page colour for each hoodie. All stay light.
+const WHITE = [255,255,255], TINT = [[243,243,245], [236,242,233], [247,239,231]];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar = document.getElementById('bar'), sec = document.getElementById('colours');
+const items = [...document.querySelectorAll('.item')], N = items.length;
+const names = [...document.querySelectorAll('#cname span')], shades = [...document.querySelectorAll('#shade span')], marks = [...document.querySelectorAll('#marks button')];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t * t * (3 - 2 * t);
+const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
+let cur = -1, raf = 0;
+function draw(){
+  raf = 0;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = 'scaleX(' + (max > 0 ? clamp(scrollY / max) : 0) + ')';
+  const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+  const enter = clamp(1 - r.top / innerHeight);           // 0 = hero, 1 = hoodie fills the screen
+  const leave = clamp((innerHeight - r.bottom) / innerHeight);
+  const p = clamp(-r.top / span);
+  // Each hoodie rests for a while, then the next one slides in
+  const q = p * (N - 1), i = Math.min(N - 2, Math.floor(q)), f = q - i;
+  let pos = i + ease(clamp((f - .3) / .55));
+  if (still) pos = Math.round(pos);
+  const step = Math.min(innerWidth * .78, 760);
+  items.forEach((el, k) => {
+    const d = k - pos, a = Math.min(1, Math.abs(d));
+    el.style.transform = 'translate3d(' + (d * step) + 'px,0,0) scale(' + ((1 - .26 * a) * (still ? 1 : .9 + .1 * ease(enter))) + ')';
+    el.style.opacity = Math.min(1, 1.7 - 1.7 * a);
+  });
+  const lo = Math.floor(pos), c = mix(TINT[lo], TINT[Math.min(N - 1, lo + 1)], pos - lo);
+  document.body.style.backgroundColor = 'rgb(' + mix(WHITE, c, ease(enter) * (1 - ease(leave))) + ')';
+  const n = Math.round(pos);
+  if (n !== cur) { cur = n; [names, shades, marks].forEach(a => a.forEach((e, k) => e.classList.toggle('on', k === n))); }
+}
+const tick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); draw();
+marks.forEach((b, k) => b.onclick = () => scrollTo({top: sec.offsetTop + (sec.offsetHeight - innerHeight) * (k / (N - 1))}));
+const em = document.getElementById('em'), said = document.getElementById('said');
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault();
+  if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) { said.textContent = 'Type your email first, like name@email.com.'; em.focus(); return; }
+  said.textContent = "You're on the list."; em.value = '';
+};
+document.getElementById('join').onclick = e => { e.preventDefault(); scrollTo({top:0}); setTimeout(() => em.focus({preventScroll:true}), 600); };
+</script>
+</body>
+</html>

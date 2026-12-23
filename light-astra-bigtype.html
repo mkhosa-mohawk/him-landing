@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Quiet. Certain. Him. Join the list for first access to the first hoodie drop.">
+<title>Him: Made to stand out.</title>
+
+<link rel="preload" href="img/logo-him.png" as="image">
+<link rel="preload" href="img/cut-hoodie-black.png" as="image">
+
+<style>
+:root {
+  color-scheme: light;
+
+  --white: #ffffff;
+  --paper: #f5f5f7;
+  --ink: #1d1d1f;
+  --secondary: #606065;
+  --hairline: #dedee2;
+  --gold: #825d19;
+  --gold-accent: #c39a50;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --edge: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--white);
+  scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dt, dd {
+  margin: 0;
+}
+
+h1, h2, dt {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #eee1c9;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  white-space: nowrap;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.page-progress {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gold-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Opening */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    max(48px, var(--safe-top))
+    var(--edge)
+    max(24px, var(--safe-bottom));
+  text-align: center;
+}
+
+.hero-content {
+  width: 100%;
+  margin-block: auto;
+}
+
+.him-logo {
+  width: clamp(136px, 14vw, 184px);
+  margin: 0 auto 24px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 6.875vw, 6.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.hero h1 span {
+  white-space: nowrap;
+}
+
+.intro {
+  margin-top: 16px;
+  color: var(--secondary);
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.signup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  width: min(100%, 33rem);
+  margin: 32px auto 0;
+}
+
+.signup input,
+.signup button {
+  min-width: 0;
+  min-height: 56px;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.signup input {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--paper);
+  border: 1px solid #e4e4e7;
+  scroll-margin-block: 32vh;
+}
+
+.signup input::placeholder {
+  color: var(--secondary);
+  opacity: 1;
+}
+
+.signup input:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.signup button {
+  padding: 16px 24px;
+  background: var(--ink);
+  color: var(--white);
+  border: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.signup button:active {
+  transform: scale(0.975);
+}
+
+.signup-status {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline: 0;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.scroll-cue {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-top: 48px;
+  padding-inline: 12px;
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  border-radius: 8px;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: var(--gold-accent);
+  transform-origin: top center;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) {
+  .signup button:hover {
+    opacity: 0.88;
+  }
+
+  .scroll-cue:hover::after {
+    transform: scaleY(1.2);
+  }
+}
+
+/* The first drop */
+
+.colours {
+  position: relative;
+  height: 330vh;
+  height: 330svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  padding-top: max(48px, var(--safe-top));
+  padding-bottom: max(48px, var(--safe-bottom));
+  overflow: hidden;
+  background: var(--white);
+  text-align: center;
+}
+
+.atmosphere,
+.atmosphere span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atmosphere {
+  z-index: -1;
+  background: #f5f5f7;
+}
+
+.atmosphere span {
+  opacity: 0;
+}
+
+.ami-light {
+  background: #f0f5f1;
+}
+
+.fog-light {
+  background: #f8f3ef;
+}
+
+.signature {
+  position: relative;
+  z-index: 3;
+  padding-inline: var(--edge);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* One centre axis for the type, garment and shadow. */
+
+.scene {
+  --centre: 50%;
+  --garment: min(82%, 100vw);
+
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.word {
+  position: absolute;
+  top: var(--word-y, 43%);
+  left: 50%;
+  width: max-content;
+  padding-right: 0.05em;
+  font-size: min(var(--word-width), var(--word-limit));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transform: translate3d(-50%, -50%, 0);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.word-onyx {
+  --word-width: 40.5vw;
+  --word-limit: 64vh;
+  --word-limit: 64svh;
+  color: #d3d5da;
+}
+
+.word-ami {
+  --word-width: 53vw;
+  --word-limit: 72vh;
+  --word-limit: 72svh;
+  --word-y: 48%;
+  color: #c5d8cb;
+}
+
+.word-fog {
+  --word-width: 54vw;
+  --word-limit: 67vh;
+  --word-limit: 67svh;
+  --word-y: 42%;
+  color: #e4cfc2;
+}
+
+.word:not(:first-child) {
+  opacity: 0;
+}
+
+.product {
+  position: absolute;
+  z-index: 1;
+  top: var(--centre);
+  left: 50%;
+  height: var(--garment);
+  aspect-ratio: 5 / 6;
+  transform: translate3d(-50%, -50%, 0) scale(0.965);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* A wide ambient shadow with a softer, denser centre. */
+
+.ground {
+  position: absolute;
+  z-index: 0;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 9%;
+  background:
+    radial-gradient(
+      ellipse 34% 28% at 50% 48%,
+      rgba(25, 23, 20, 0.12) 0%,
+      rgba(25, 23, 20, 0.055) 48%,
+      rgba(25, 23, 20, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 50% 48% at 50% 50%,
+      rgba(25, 23, 20, 0.16) 0%,
+      rgba(25, 23, 20, 0.085) 40%,
+      rgba(25, 23, 20, 0.025) 72%,
+      rgba(25, 23, 20, 0) 100%
+    );
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.hoodies {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.hoodie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  -webkit-user-drag: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.hoodie:not(:first-child) {
+  opacity: 0;
+}
+
+/* Colour selection */
+
+.picker {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100% - var(--edge) * 2, 19.5rem);
+  margin-inline: auto;
+}
+
+.colour {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 0 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.colour[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+  transition: transform 0.35s var(--ease);
+}
+
+.onyx-choice {
+  --swatch: #171719;
+}
+
+.ami-choice {
+  --swatch: #1d392c;
+}
+
+.fog-choice {
+  --swatch: #48271e;
+}
+
+.colour::after,
+.position-mark::after {
+  content: "";
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 3px;
+}
+
+.colour::after {
+  background: rgba(29, 29, 31, 0.13);
+}
+
+.position-mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.position-mark::after {
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .colour:hover .swatch {
+    transform: scale(1.2);
+  }
+}
+
+/* Construction */
+
+.features {
+  width: min(100%, calc(1000px + var(--edge) * 2));
+  margin-inline: auto;
+  padding: 96px var(--edge);
+  text-align: center;
+}
+
+.features h2 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.detail {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3.2 / 1;
+  margin-top: 48px;
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.fact {
+  position: relative;
+}
+
+.fact + .fact::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: -12px;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.fact dt {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+}
+
+.fact dd {
+  max-width: 14rem;
+  margin: 8px auto 0;
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  text-wrap: balance;
+}
+
+/* Closing */
+
+.her {
+  padding: 96px var(--edge) 64px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.her-logo {
+  width: 136px;
+  margin: 0 auto 16px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.her h2 {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+}
+
+.join-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration-line: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: opacity 0.35s var(--ease);
+}
+
+@media (hover: hover) {
+  .join-link:hover {
+    opacity: 0.78;
+  }
+}
+
+.footer {
+  padding: 0 var(--edge) max(32px, var(--safe-bottom));
+  background: var(--paper);
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+/* Portrait screens let the name rise above the hood. */
+
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    --centre: 55%;
+    --garment: min(70%, 100vw);
+  }
+
+  .word {
+    top: calc(var(--centre) - var(--garment) / 2 - 0.04em);
+    font-size: min(var(--word-width), 36vh);
+    font-size: min(var(--word-width), 36svh);
+  }
+}
+
+@media (max-width: 1080px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+
+  .fact:nth-child(3)::before {
+    display: none;
+  }
+
+  .detail {
+    aspect-ratio: 2.5 / 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .him-logo {
+    width: 144px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.875rem, 15.7vw, 4.75rem);
+    line-height: 1.02;
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .intro {
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+  }
+
+  .signup {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 24rem;
+  }
+
+  .signup input,
+  .signup button {
+    min-height: 52px;
+    padding-block: 12px;
+  }
+
+  .features {
+    padding-block: 64px;
+  }
+
+  .features h2 {
+    font-size: clamp(2.125rem, 10.5vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .detail {
+    aspect-ratio: 1.6 / 1;
+    margin-top: 32px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 32px;
+  }
+
+  .fact {
+    padding-block: 24px;
+  }
+
+  .fact:first-child {
+    padding-top: 0;
+  }
+
+  .fact:last-child {
+    padding-bottom: 0;
+  }
+
+  .fact + .fact::before {
+    display: none;
+  }
+
+  .fact + .fact {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .fact dd {
+    max-width: 100%;
+  }
+
+  .her {
+    padding-block: 64px 48px;
+  }
+
+  .her-logo {
+    width: 120px;
+  }
+}
+
+@media (max-height: 740px) {
+  .stage {
+    padding-top: max(32px, var(--safe-top));
+    padding-bottom: max(32px, var(--safe-bottom));
+  }
+
+  .him-logo {
+    width: 120px;
+  }
+}
+
+@media (max-height: 540px) {
+  .hero {
+    padding-top: max(32px, var(--safe-top));
+  }
+
+  .him-logo {
+    width: 96px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .intro {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+  }
+
+  .signup {
+    margin-top: 24px;
+  }
+
+  .stage {
+    padding-top: max(16px, var(--safe-top));
+    padding-bottom: max(16px, var(--safe-bottom));
+  }
+
+  .signature {
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+  }
+
+  .colour {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --edge: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .colour {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .page-progress {
+    display: none;
+  }
+
+  .product {
+    transform: translate3d(-50%, -50%, 0);
+  }
+
+  .signup button:active,
+  .colour:hover .swatch,
+  .scroll-cue:hover::after {
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page-progress" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="top" aria-labelledby="headline">
+    <div class="hero-content">
+      <img
+        class="him-logo"
+        src="img/logo-him.png"
+        width="493"
+        height="394"
+        alt="Him"
+        fetchpriority="high"
+      >
+
+      <h1 id="headline">Made to <span>stand out.</span></h1>
+
+      <p class="intro">Join the list for first access to the drop.</p>
+
+      <form class="signup" id="signup" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Your email"
+          aria-describedby="signup-status"
+        >
+        <button type="submit">Get early access</button>
+        <p
+          class="signup-status"
+          id="signup-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </div>
+
+    <a class="scroll-cue" href="#colours">
+      Scroll to explore
+    </a>
+  </section>
+
+  <section
+    class="colours"
+    id="colours"
+    aria-label="The first drop. Explore the hoodie colours."
+  >
+    <div class="stage">
+      <div class="atmosphere" aria-hidden="true">
+        <span class="ami-light"></span>
+        <span class="fog-light"></span>
+      </div>
+
+      <h2 class="signature">Quiet. Certain. Him.</h2>
+
+      <div class="scene">
+        <div class="words" aria-hidden="true">
+          <span class="word word-onyx">Onyx</span>
+          <span class="word word-ami">Ami</span>
+          <span class="word word-fog">Fog</span>
+        </div>
+
+        <div class="product">
+          <div class="ground" aria-hidden="true"></div>
+
+          <div class="hoodies" id="hoodies">
+            <img
+              class="hoodie"
+              src="img/cut-hoodie-black.png"
+              width="604"
+              height="766"
+              alt="Him hoodie in Onyx black"
+              draggable="false"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <img
+              class="hoodie"
+              src="img/cut-hoodie-forest.png"
+              width="525"
+              height="642"
+              alt="Him hoodie in Ami forest green"
+              aria-hidden="true"
+              draggable="false"
+              decoding="async"
+            >
+            <img
+              class="hoodie"
+              src="img/cut-hoodie-espresso.png"
+              width="525"
+              height="642"
+              alt="Him hoodie in Fog espresso brown"
+              aria-hidden="true"
+              draggable="false"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="picker" role="group" aria-label="Choose a colour">
+        <button
+          class="colour onyx-choice"
+          type="button"
+          aria-pressed="true"
+          aria-controls="hoodies"
+          aria-label="Onyx, black"
+        >
+          <span class="swatch" aria-hidden="true"></span>
+          Onyx
+        </button>
+
+        <button
+          class="colour ami-choice"
+          type="button"
+          aria-pressed="false"
+          aria-controls="hoodies"
+          aria-label="Ami, forest green"
+        >
+          <span class="swatch" aria-hidden="true"></span>
+          Ami
+        </button>
+
+        <button
+          class="colour fog-choice"
+          type="button"
+          aria-pressed="false"
+          aria-controls="hoodies"
+          aria-label="Fog, espresso brown"
+        >
+          <span class="swatch" aria-hidden="true"></span>
+          Fog
+        </button>
+
+        <span class="position-mark" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 id="features-title">Built different.</h2>
+
+    <img
+      class="detail"
+      src="img/detail-espresso.jpg"
+      width="1000"
+      height="1500"
+      alt="A close look at the espresso fabric of the Fog hoodie"
+      loading="lazy"
+      decoding="async"
+    >
+
+    <dl class="facts">
+      <div class="fact">
+        <dt>100% cotton</dt>
+        <dd>Soft, breathable, and made to wear daily.</dd>
+      </div>
+
+      <div class="fact">
+        <dt>360 GSM</dt>
+        <dd>Heavyweight fleece with real structure.</dd>
+      </div>
+
+      <div class="fact">
+        <dt>Built to last</dt>
+        <dd>Reinforced seams that hold up wash after wash.</dd>
+      </div>
+
+      <div class="fact">
+        <dt>Limited time only</dt>
+        <dd>One run. When it's gone, it's gone.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="her" aria-label="Her, coming soon">
+    <img
+      class="her-logo"
+      src="img/logo-her.png"
+      width="432"
+      height="361"
+      alt="Her"
+      loading="lazy"
+      decoding="async"
+    >
+    <h2>Coming soon</h2>
+    <a class="join-link" href="#email">Join the list</a>
+  </section>
+</main>
+
+<footer class="footer">© Him</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+  const section = $('.colours');
+  const stage = $('.stage');
+  const product = $('.product');
+  const ground = $('.ground');
+  const atmosphere = $('.atmosphere');
+  const amiLight = $('.ami-light');
+  const fogLight = $('.fog-light');
+  const positionMark = $('.position-mark');
+  const pageProgress = $('.page-progress');
+
+  const photos = $$('.hoodie');
+  const words = $$('.word');
+  const choices = $$('.colour');
+
+  const form = $('#signup');
+  const email = $('#email');
+  const status = $('#signup-status');
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let frame = 0;
+  let current = -1;
+  let lastMix = -1;
+  let lastScale = -1;
+  let lastReduced = null;
+  let journey = null;
+
+  const clamp = (value, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, value));
+
+  function smooth(from, to, value) {
+    const t = clamp((value - from) / (to - from));
+    return t * t * (3 - 2 * t);
+  }
+
+  function requestPaint() {
+    if (!frame) {
+      frame = requestAnimationFrame(paint);
+    }
+  }
+
+  function selectColour(index) {
+    if (index === current) return;
+
+    current = index;
+
+    choices.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      photos[i].setAttribute('aria-hidden', String(i !== index));
+    });
+  }
+
+  function renderLayers(mix, reduced) {
+    if (mix === lastMix && reduced === lastReduced) return;
+
+    lastMix = mix;
+    lastReduced = reduced;
+
+    const firstBlend = clamp(mix);
+    const secondBlend = clamp(mix - 1);
+
+    amiLight.style.opacity = firstBlend;
+    fogLight.style.opacity = secondBlend;
+
+    positionMark.style.transform =
+      `translate3d(${mix * 100}%, 0, 0)`;
+
+    const fraction = mix - Math.floor(mix);
+    const exchange = reduced ? 0 : 4 * fraction * (1 - fraction);
+
+    for (let i = 0; i < photos.length; i++) {
+      const distance = clamp(i - mix, -1, 1);
+      const presence = 1 - Math.abs(distance);
+
+      if (reduced) {
+        words[i].style.opacity = presence;
+        words[i].style.transform = 'translate3d(-50%, -50%, 0)';
+
+        photos[i].style.opacity = presence;
+        photos[i].style.transform = 'translate3d(0, 0, 0)';
+        continue;
+      }
+
+      /*
+        The lettering has a longer vertical journey.
+        The garment stays close to its centre as the colours meet.
+      */
+
+      const wordY = -50 + distance * 24;
+      const photoY =
+        distance * Math.abs(distance) * 4 - exchange * 1.4;
+
+      words[i].style.opacity = smooth(0.30, 1, presence);
+      words[i].style.transform =
+        `translate3d(-50%, ${wordY}%, 0)`;
+
+      photos[i].style.opacity = smooth(0.16, 0.66, presence);
+      photos[i].style.transform =
+        `translate3d(0, ${photoY}%, 0)`;
+    }
+
+    ground.style.transform =
+      `scaleX(${1 - exchange * 0.09})`;
+
+    ground.style.opacity = 1 - exchange * 0.28;
+  }
+
+  function renderProduct(phase, mix, reduced) {
+    const local = clamp(phase - mix);
+
+    const scale = reduced
+      ? 1
+      : 0.965 + 0.07 * smooth(0, 1, local);
+
+    if (scale === lastScale) return;
+
+    lastScale = scale;
+
+    product.style.transform =
+      `translate3d(-50%, -50%, 0) scale(${scale})`;
+  }
+
+  /*
+    This easing matches cubic-bezier(0.32, 0.72, 0, 1).
+    It is used only when a visitor chooses a destination.
+  */
+
+  function ease(value) {
+    if (value <= 0 || value >= 1) return value;
+
+    let low = 0;
+    let high = 1;
+
+    for (let i = 0; i < 14; i++) {
+      const t = (low + high) / 2;
+      const inverse = 1 - t;
+      const x = 3 * inverse * inverse * t * 0.32 + t * t * t;
+
+      if (x < value) {
+        low = t;
+      } else {
+        high = t;
+      }
+    }
+
+    const t = (low + high) / 2;
+    const inverse = 1 - t;
+
+    return 3 * inverse * inverse * t * 0.72
+      + 3 * inverse * t * t
+      + t * t * t;
+  }
+
+  function paint(now) {
+    frame = 0;
+
+    const reduced = motion.matches;
+
+    if (journey) {
+      const elapsed = reduced
+        ? 1
+        : clamp((now - journey.start) / 380);
+
+      const position = journey.from
+        + (journey.to - journey.from) * ease(elapsed);
+
+      window.scrollTo(0, position);
+
+      if (elapsed === 1) {
+        journey = null;
+      } else {
+        requestPaint();
+      }
+    }
+
+    const rect = section.getBoundingClientRect();
+    const height = stage.getBoundingClientRect().height;
+    const travel = Math.max(1, rect.height - height);
+
+    const root = document.documentElement;
+    const fullTravel = root.scrollHeight - root.clientHeight;
+
+    const progress = clamp(-rect.top / travel);
+    const phase = progress * photos.length;
+    const index = Math.min(photos.length - 1, Math.floor(phase));
+
+    /*
+      Each colour owns one third of the original sticky journey.
+      A short overlap on either side of each boundary keeps the
+      exchange continuous in both scroll directions.
+    */
+
+    const mix = reduced
+      ? index
+      : smooth(0.85, 1.15, phase) + smooth(1.85, 2.15, phase);
+
+    const entering = clamp((height - rect.top) / height);
+    const leaving = clamp(rect.bottom / height);
+    const visibility = Math.min(entering, leaving);
+
+    if (!reduced) {
+      const pageFraction = fullTravel > 0
+        ? clamp(window.scrollY / fullTravel)
+        : 0;
+
+      pageProgress.style.transform = `scaleX(${pageFraction})`;
+    }
+
+    atmosphere.style.opacity = reduced
+      ? 1
+      : smooth(0, 1, visibility);
+
+    selectColour(index);
+    renderLayers(mix, reduced);
+    renderProduct(phase, mix, reduced);
+  }
+
+  function moveTo(destination) {
+    const root = document.documentElement;
+
+    const target = clamp(
+      destination,
+      0,
+      Math.max(0, root.scrollHeight - root.clientHeight)
+    );
+
+    if (motion.matches || Math.abs(target - window.scrollY) < 2) {
+      journey = null;
+      window.scrollTo(0, target);
+      requestPaint();
+      return;
+    }
+
+    journey = {
+      from: window.scrollY,
+      to: target,
+      start: performance.now()
+    };
+
+    requestPaint();
+  }
+
+  function colourDestination(index) {
+    const rect = section.getBoundingClientRect();
+    const height = stage.getBoundingClientRect().height;
+    const travel = rect.height - height;
+    const start = window.scrollY + rect.top;
+
+    return start + travel * ((index + 0.5) / photos.length);
+  }
+
+  function cancelJourney() {
+    journey = null;
+  }
+
+  choices.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      moveTo(colourDestination(index));
+    });
+  });
+
+  $('.scroll-cue').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+
+    event.preventDefault();
+
+    const destination =
+      window.scrollY + section.getBoundingClientRect().top;
+
+    if (event.detail === 0) {
+      choices[0].focus({ preventScroll: true });
+    }
+
+    moveTo(destination);
+  });
+
+  $('.join-link').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+
+    event.preventDefault();
+
+    email.focus({ preventScroll: true });
+
+    const rect = email.getBoundingClientRect();
+
+    const destination =
+      window.scrollY + rect.top + rect.height / 2
+      - document.documentElement.clientHeight / 2;
+
+    moveTo(destination);
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    status.textContent = "You're on the list.";
+  });
+
+  email.addEventListener('input', () => {
+    status.textContent = '';
+  });
+
+  window.addEventListener('scroll', requestPaint, { passive: true });
+  window.addEventListener('resize', requestPaint, { passive: true });
+  window.addEventListener('pageshow', requestPaint);
+  window.addEventListener('load', requestPaint);
+
+  window.addEventListener('wheel', cancelJourney, { passive: true });
+  window.addEventListener('touchstart', cancelJourney, { passive: true });
+  window.addEventListener('pointerdown', cancelJourney, { passive: true });
+
+  window.addEventListener('keydown', event => {
+    if ([
+      'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown',
+      'Home', 'End', ' ', 'Escape', 'Tab'
+    ].includes(event.key)) {
+      cancelJourney();
+    }
+  });
+
+  if (motion.addEventListener) {
+    motion.addEventListener('change', requestPaint);
+  } else {
+    motion.addListener(requestPaint);
+  }
+
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(requestPaint);
+    observer.observe(section);
+    observer.observe(stage);
+    observer.observe(document.body);
+  }
+
+  requestPaint();
+})();
+</script>
+</body>
+</html>
